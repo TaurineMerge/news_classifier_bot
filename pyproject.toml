@@ -16,7 +16,12 @@ dependencies = [
 # Telegram-бот (services/bot): `uv sync --group bot`
 bot = [
     "aiogram>=3.13,<4",
+    "fastapi>=0.165.0",
+    "httpx>=0.28.1",
     "pydantic-settings>=2.4,<3",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
+    "uvicorn>=0.54.0",
 ]
 # Инструменты разработки — нужны всем
 dev = [
@@ -29,10 +34,12 @@ ml = [
     "jupyterlab>=4",
     "ipykernel>=6",
     "nbstripout>=0.7",
-    "pandas>=2",
-    "matplotlib>=3.8",
+    "pandas==2.3.3",
+    "matplotlib==3.10.7",
     "dvc>=3.67.1",
     "dvc-gdrive>=3.0.1",
+    "torch==2.8.0",
+    "transformers==4.56.2",
 ]
 
 [tool.uv]
