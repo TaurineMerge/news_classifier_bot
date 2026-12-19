@@ -40,3 +40,8 @@ results/
 
 # Состояние деплоя на сервере (deploy/deploy.sh)
 .deploy/
+
+# Голосовые сообщения для проверки распознавания
+!/demo/asr/education.ogg
+!/demo/asr/entertainment.ogg
+!/demo/asr/technology.ogg
