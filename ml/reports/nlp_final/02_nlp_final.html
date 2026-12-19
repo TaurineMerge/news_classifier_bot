@@ -7802,16 +7802,53 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D0%B5-%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%9E%D0%95%D0%AF-%E2%80%94-%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F-%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B5%D0%B9">Итоговое исследование по ОЕЯ — тематическая классификация новостей<a class="anchor-link" href="#%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D0%B5-%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%9E%D0%95%D0%AF-%E2%80%94-%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F-%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B5%D0%B9">¶</a></h1><p>Сравниваются <strong>классика (TF-IDF + LogisticRegression, MultinomialNB, LinearSVC)</strong>, <strong>TextCNN на PyTorch</strong> и <strong>RuBERT-tiny2 с fine-tuning классификационной головы и энкодера</strong>.</p>
-<p>Язык русский. Темы — образование, развлечения, технологии. Модель получает текст после ASR. Этот ноутбук закрывает исследовательскую часть задания. ASR и сетевой Telegram-бот находятся в общем репозитории.</p>
+<h1 id="%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D0%B5-%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%9E%D0%95%D0%AF-%E2%80%94-%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F-%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B5%D0%B9">Итоговое исследование по ОЕЯ — тематическая классификация новостей<a class="anchor-link" href="#%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D0%B5-%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%9E%D0%95%D0%AF-%E2%80%94-%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F-%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B5%D0%B9">¶</a></h1><h2 id="%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BA%D0%B5%D0%B9%D1%81%D0%B0">Описание кейса<a class="anchor-link" href="#%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BA%D0%B5%D0%B9%D1%81%D0%B0">¶</a></h2><p><strong>Кейс № 3. Тематическая классификация новостей в голосовых сообщениях Telegram.</strong></p>
+<p>Бот принимает голосовое сообщение или аудиофайл, распознаёт речь (<code>FFmpeg</code> + <code>faster-whisper</code>) и определяет тему новости. Пользователь получает расшифровку, название темы и оценку уверенности классификатора.</p>
+<p>Модель различает три темы на русском языке — <strong>образование (<code>education</code>)</strong>, <strong>развлечения (<code>entertainment</code>)</strong> и <strong>технологии (<code>technology</code>)</strong>. При недостаточной уверенности бот может ответить <strong>«Другое»</strong> (этот ответ не входит в число обучающих классов).</p>
+<p>В этом ноутбуке сравниваются <strong>классические модели (TF-IDF + LogisticRegression, MultinomialNB, LinearSVC)</strong>, <strong>TextCNN на PyTorch</strong> и <strong>RuBERT-tiny2 с fine-tuning энкодера и классификационной головы</strong>. Код Telegram-бота и распознавания речи находится в общем репозитории.</p>
+<h3 id="%D0%9A%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0-%D0%B8-%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B5%D0%B9">Команда и распределение обязанностей<a class="anchor-link" href="#%D0%9A%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0-%D0%B8-%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B5%D0%B9">¶</a></h3><table>
+<thead>
+<tr>
+<th>Участник</th>
+<th>Роль</th>
+<th>Вклад в проект</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Владимир Слуцкий</td>
+<td>Руководитель команды</td>
+<td>Постановка задачи, координация команды, анализ результатов, проверка бота и подготовка материалов защиты</td>
+</tr>
+<tr>
+<td>Дмитрий Хоменко</td>
+<td>Анализ данных и моделирование</td>
+<td>Подготовка датасета, предобработка текстов, обучение и сравнение моделей, анализ ошибок</td>
+</tr>
+<tr>
+<td>Иван Исайкин</td>
+<td>Распознавание речи</td>
+<td>Предобработка аудио, интеграция Whisper и тестирование распознавания речи</td>
+</tr>
+<tr>
+<td>Владислав Плотников</td>
+<td>MLOps</td>
+<td>Архитектура приложения, Telegram-бот, интеграция компонентов, CI/CD и развёртывание на сервере</td>
+</tr>
+<tr>
+<td>Шолбан Донгак</td>
+<td>MLOps</td>
+<td>Автоматическое тестирование классификатора и настройка DVC</td>
+</tr>
+</tbody>
+</table>
 <h3 id="%D0%9A%D0%B0%D0%BA-%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C">Как запустить<a class="anchor-link" href="#%D0%9A%D0%B0%D0%BA-%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C">¶</a></h3><ol>
-<li>Клонировать <a href="https://github.com/TaurineMerge/news_classifier_bot">news_classifier_bot</a>, установить приложенный requirements-nlp.txt.</li>
-<li>Распаковать архив данных из <a href="https://drive.google.com/drive/folders/1xd6hAMbY1ZT-MbCYGsvA5-hTeh6BM5SA">папки data</a> в ml/data/, чтобы появилась lenta_v3.</li>
-<li>Указать REPO_ROOT в следующей ячейке. В Colab можно использовать /content/news_classifier_bot и включить GPU.</li>
-<li>Выполнить все ячейки. RETRAIN=True действительно обучает все модели. RETRAIN=False загружает нейросетевые чекпоинты этого ноутбука, классика обучается заново.</li>
-<li>Для полной подготовки исходного корпуса включить REBUILD_DATA=True — скачивается закреплённый архив и выполняется подготовка.</li>
+<li>Клонировать <a href="https://github.com/TaurineMerge/news_classifier_bot">news_classifier_bot</a>, установить зависимости (<code>uv sync --locked --group ml</code> или <code>ml/requirements-nlp.txt</code>).</li>
+<li>Распаковать архив данных из <a href="https://drive.google.com/drive/folders/1xd6hAMbY1ZT-MbCYGsvA5-hTeh6BM5SA">папки data</a> в <code>ml/data/</code>, чтобы появилась папка <code>lenta_v3</code>, или включить <code>REBUILD_DATA = True</code> для автоматической загрузки и сборки выборки с нуля.</li>
+<li>Указать <code>REPO_ROOT</code> в следующей ячейке (по умолчанию определяется автоматически; в Colab можно использовать <code>/content/news_classifier_bot</code> и включить GPU).</li>
+<li>Выполнить все ячейки. <code>RETRAIN = True</code> обучает все модели заново; <code>RETRAIN = False</code> загружает нейросетевые чекпоинты этого ноутбука, классика обучается заново.</li>
 </ol>
-<p>Результаты относятся к <strong>предварительным автоматическим меткам</strong>, построенным по рубрикам, тегам и заголовкам Lenta. Качество на естественных голосовых отдельно не измеряется.</p>
+<p>Результаты относятся к <strong>предварительным автоматическим меткам</strong>, построенным по рубрикам, тегам и заголовкам Lenta. Качество на естественных голосовых отдельно проверяется в разделе 8 и в материалах репозитория.</p>
 </div>
 </div>
 </div>
@@ -10717,6 +10754,75 @@ Decision scores: образование=-0.084, развлечения=-0.656, �
 <li>Следующий шаг качества — независимые метки и реальные расшифровки. Проблема посторонних тем выходит за трёхклассовую постановку этого ноутбука.</li>
 </ul>
 <h2 id="8.-%D0%92%D1%8B%D0%B2%D0%BE%D0%B4%D1%8B-%D0%B8-%D1%81%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5">8. Выводы и сохранение<a class="anchor-link" href="#8.-%D0%92%D1%8B%D0%B2%D0%BE%D0%B4%D1%8B-%D0%B8-%D1%81%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5">¶</a></h2><p>Итоговая таблица фиксирует исследовательского победителя по валидации — <code>LinearSVC</code> (равенство с <code>RuBERT-tiny2</code> по <code>validation macro-F1 = 0.9727</code>, при этом <code>RuBERT-tiny2</code> показал наивысший <code>Test macro-F1 = 0.9973</code>). В эксплуатации в Telegram-боте обоснованно сохраняется <code>TF-IDF + MultinomialNB</code>: его отставание на валидации составляет всего 0,0054 (1 объект из 183), модель занимает ~1,4 МБ, быстро работает на CPU без зависимостей <code>torch</code>/<code>transformers</code> и нативно поддерживает <code>predict_proba()</code> для оценки уверенности и ответа «другое». Перед возможной заменой модели в боте потребуются оценка на реальных расшифровках речи (ASR), калибровка вероятностей для <code>LinearSVC</code> и проверка потребления ресурсов.</p>
+<h3 id="%D0%A0%D0%B0%D1%81%D0%BF%D0%BE%D0%B7%D0%BD%D0%B0%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D1%80%D0%B5%D1%87%D0%B8-%D0%B8-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B-%D0%B1%D0%BE%D1%82%D0%B0">Распознавание речи и проверка работы бота<a class="anchor-link" href="#%D0%A0%D0%B0%D1%81%D0%BF%D0%BE%D0%B7%D0%BD%D0%B0%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D1%80%D0%B5%D1%87%D0%B8-%D0%B8-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B-%D0%B1%D0%BE%D1%82%D0%B0">¶</a></h3><p>В стандартной конфигурации <code>FFmpeg</code> преобразует аудио в одноканальный WAV с частотой дискретизации 16 кГц. Затем Whisper через библиотеку <code>faster-whisper</code> распознаёт речь, а классификатор определяет тему полученного текста.</p>
+<h4 id="%D0%AD%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D1%82-%D1%81-%D1%81%D0%B8%D0%BD%D1%82%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9-%D1%80%D0%B5%D1%87%D1%8C%D1%8E-(TTS)">Эксперимент с синтетической речью (TTS)<a class="anchor-link" href="#%D0%AD%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D1%82-%D1%81-%D1%81%D0%B8%D0%BD%D1%82%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9-%D1%80%D0%B5%D1%87%D1%8C%D1%8E-(TTS)">¶</a></h4><p>Голосом Milena в macOS озвучили 27 фрагментов новостей общей длительностью около 607 секунд. На девяти записях из тестовой части сравнили классификацию исходных фрагментов и расшифровок <code>Whisper tiny</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Показатель</th>
+<th style="text-align:right">Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Синтетических записей</td>
+<td style="text-align:right">27</td>
+</tr>
+<tr>
+<td>Записей для проверки</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td>Micro-WER</td>
+<td style="text-align:right">38,61%</td>
+</tr>
+<tr>
+<td>Accuracy до распознавания речи</td>
+<td style="text-align:right">88,89% (8 из 9)</td>
+</tr>
+<tr>
+<td>Accuracy после распознавания речи</td>
+<td style="text-align:right">88,89% (8 из 9)</td>
+</tr>
+<tr>
+<td>Macro-F1 после распознавания речи</td>
+<td style="text-align:right">0,8857</td>
+</tr>
+</tbody>
+</table>
+<p>При ошибках распознавания общая доля правильных прогнозов на этих девяти записях сохранилась. Пилот охватывает один синтетический голос; записи использовались только для проверки системы и не добавлялись в обучающую выборку.</p>
+<h4 id="%D0%A0%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D0%B3%D0%BE%D0%BB%D0%BE%D1%81%D0%BE%D0%B2%D1%8B%D0%B5-%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-Telegram">Реальные голосовые сообщения Telegram<a class="anchor-link" href="#%D0%A0%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D0%B3%D0%BE%D0%BB%D0%BE%D1%81%D0%BE%D0%B2%D1%8B%D0%B5-%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-Telegram">¶</a></h4><table>
+<thead>
+<tr>
+<th>Ожидаемая тема</th>
+<th>Ответ бота</th>
+<th style="text-align:right">Уверенность классификатора</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Образование</td>
+<td>Образование</td>
+<td style="text-align:right">61%</td>
+</tr>
+<tr>
+<td>Развлечения</td>
+<td>Развлечения</td>
+<td style="text-align:right">85%</td>
+</tr>
+<tr>
+<td>Технологии</td>
+<td>Технологии</td>
+<td style="text-align:right">71%</td>
+</tr>
+</tbody>
+</table>
+<p>Во всех трёх примерах бот определил ожидаемую тему. Проценты в таблице относятся к классификации темы; для статистической оценки на реальной речи нужна более крупная выборка с разными голосами.</p>
+<h3 id="%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0-%D0%B8-%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F">Материалы проекта и демонстрация<a class="anchor-link" href="#%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0-%D0%B8-%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F">¶</a></h3><ul>
+<li><strong>Репозиторий:</strong> <a href="https://github.com/TaurineMerge/news_classifier_bot">TaurineMerge/news_classifier_bot</a> (<a href="https://github.com/TaurineMerge/news_classifier_bot/tree/main/services/bot">код бота</a>, <a href="https://github.com/TaurineMerge/news_classifier_bot/blob/main/src/newsbot/asr.py">ASR</a>, <a href="https://github.com/TaurineMerge/news_classifier_bot/blob/main/src/newsbot/tfidf_classifier.py">классификатор</a>)</li>
+<li><strong>Данные:</strong> <a href="https://github.com/TaurineMerge/news_classifier_bot/blob/main/docs/dataset.md">описание подготовленного датасета</a>, <a href="https://github.com/TaurineMerge/news_classifier_bot/blob/main/ml/scripts/lenta_data.py">скрипт подготовки</a>, <a href="https://drive.google.com/drive/folders/1xd6hAMbY1ZT-MbCYGsvA5-hTeh6BM5SA">папка с данными на Google Drive</a></li>
+<li><strong>Демонстрация:</strong> <a href="https://drive.google.com/file/d/1025CETm_cyIPOSqLJaQFrBLOtwVN6xDA/view?usp=share_link">видео работы Telegram-бота</a>, <a href="https://github.com/TaurineMerge/news_classifier_bot/tree/main/demo/asr">реальные голосовые и расшифровки для проверки без бота</a></li>
+</ul>
 </div>
 </div>
 </div>
