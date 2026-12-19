@@ -3,6 +3,7 @@
 ## Материалы для защиты
 
 - [Видео работы Telegram-бота](https://drive.google.com/file/d/1025CETm_cyIPOSqLJaQFrBLOtwVN6xDA/view?usp=share_link) · Google Drive, MOV
+- [Проверка распознавания речи без бота](demo/asr/README.md) · три голосовых сообщения и автоматические расшифровки
 - [Датасет Lenta.ru](docs/dataset.md) · источник, разметка, разбиение и команды подготовки
 - [Воспроизводимый ноутбук](ml/notebooks/02_nlp_final.ipynb) · обучение и сравнение пяти моделей
 - [Результаты и инструкция по запуску](ml/reports/nlp_final/README.md) · [таблица метрик](ml/reports/nlp_final/comparison.csv) · [матрицы ошибок](ml/reports/nlp_final/confusion_matrices.png) · [выполненный ноутбук в HTML](ml/reports/nlp_final/02_nlp_final.html)
